@@ -4,19 +4,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Flag - Pwnable.kr Writeup | xenon</title>
-    <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon.jpg" crossorigin="anonymous">
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon.jpg" crossorigin="anonymous">
+    <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
     <nav>
         <div class="container nav-flex">
              <div class="logo">
-              <a href="index.html" style="text-decoration: none; color: inherit;">XENON</a>
+              <a href="/" style="text-decoration: none; color: inherit;">XENON</a>
           </div>
             <ul class="nav-links">
-                <li><a href="index.html">Home</a></li>
-                <li><a href="blog.html">Blog</a></li>
-                <li><a href="contact.html">Contact</a></li>
+                <li><a href="/">Home</a></li>
+                <li><a href="/blog">Blog</a></li>
+                <li><a href="/contact">Contact</a></li>
             </ul>
         </div>
     </nav>
@@ -32,7 +32,7 @@
             This challenge from Pwnable.kr is a straightforward reversing task where the primary goal is to handle a packed binary.</p>
 
             <div class="image-placeholder">
-                <img src="assets/images/flag1.png" alt="Checking binary for UPX signature">
+                <img src="/assets/images/flag1.png" alt="Checking binary for UPX signature">
                 <p class="caption">Terminal: Identifying the UPX packer signature</p>
             </div>
 
@@ -40,7 +40,7 @@
             <p>Following the hint in the description about a "packed present," I checked the binary for common packing signatures. Running <code>strings</code> or checking headers confirms that the binary is packed with <strong>UPX</strong>.</p>
 
             <div class="image-placeholder">
-                <img src="assets/images/flag2.png" alt="Checking binary for UPX signature">
+                <img src="/assets/images/flag2.png" alt="Checking binary for UPX signature">
                 <p class="caption">Terminal: Identifying the UPX packer signature</p>
             </div>
 
@@ -50,7 +50,7 @@
             <pre class="terminal-body">$ upx -d flag</pre>
 
             <div class="image-placeholder">
-                <img src="assets/images/flag3.png" alt="Unpacking the pwnable binary">
+                <img src="/assets/images/flag3.png" alt="Unpacking the pwnable binary">
                 <p class="caption">Decompressing the executable to its original state</p>
             </div>
 
@@ -59,7 +59,7 @@
 
             
             <div class="image-placeholder">
-                <img src="assets/images/flag4.png" alt="Unpacking the pwnable binary">
+                <img src="/assets/images/flag4.png" alt="Unpacking the pwnable binary">
                 <p class="caption">disassemble</p>
             </div>
 
@@ -76,7 +76,7 @@
         </section>
 
         <div style="margin-top: 60px;">
-            <a href="blog.html" class="btn-block" style="text-decoration: none; display: inline-block; width: auto; padding: 10px 30px;">&larr; Return to Archive</a>
+            <a href="/blog" class="btn-block" style="text-decoration: none; display: inline-block; width: auto; padding: 10px 30px;">&larr; Return to Archive</a>
         </div>
     </article>
 

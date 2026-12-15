@@ -4,19 +4,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mastering Reflective Memory Injection + Evade AMSI | xenon </title>
-    <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon.jpg" crossorigin="anonymous">
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon.jpg" crossorigin="anonymous">
+    <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
     <nav>
         <div class="container nav-flex">
             <div class="logo">
-                <a href="index.html" style="text-decoration: none; color: inherit;">XENON</a>
+                <a href="/" style="text-decoration: none; color: inherit;">XENON</a>
             </div>
             <ul class="nav-links">
-                <li><a href="index.html">Home</a></li>
-                <li><a href="blog.html">Blog</a></li>
-                <li><a href="contact.html">Contact</a></li>
+                <li><a href="/">Home</a></li>
+                <li><a href="/blog">Blog</a></li>
+                <li><a href="/contact">Contact</a></li>
             </ul>
         </div>
     </nav>
@@ -48,7 +48,7 @@
             <p><b>Automatic Sample Submission</b>: If a file is flagged as suspicious, it may be automatically submitted to Microsoft's cloud for further analysis. For most of windows systems, this is done automatically. But as a researcher, we might want to turn off auto sample submission.</p>
 
             <div class="image-placeholder">
-                <img src="assets/images/auto_sample_submission.png" alt="Auto Sample Submission">
+                <img src="/assets/images/auto_sample_submission.png" alt="Auto Sample Submission">
             </div>
 
             <h2 class="section-label">Resources and Tooling</h2>
@@ -80,13 +80,13 @@
             <p>When the file hits the disk, the AMSI triggers immediately. It looks at the file content and compares it against a database of known malicious patterns or signatures and more importantly identifies its "dangerous" behaviors. Our original script was flagged because it contained common patterns used by loaders. So for this we'll use a Threat Check application</p>
 
              <div class="image-placeholder">
-                <img src="assets/images/original_flagged.png" alt="Original Script Flagged">
+                <img src="/assets/images/original_flagged.png" alt="Original Script Flagged">
             </div>
 
                 <p>As you can see, the script is flagged so lets find out which byte is causing the engine to flag it</p>
 
                 <div class="image-placeholder">
-                <img src="assets/images/first_flagged.png" alt="Original Script Flagged">
+                <img src="/assets/images/first_flagged.png" alt="Original Script Flagged">
             </div>
 
             <p>The Triggered End of bad byte offset at: <b>0x113</b>. It happens b/c AMSI matchs this characters to the existing signature</p>
@@ -103,7 +103,7 @@
             <p>Simply, when the string reversed version of the stager is executed, it will detect the strings at a runtime</p>
 
              <div class="image-placeholder">
-                <img src="assets/images/string_reverse.png" alt="String Reversing">
+                <img src="/assets/images/string_reverse.png" alt="String Reversing">
             </div>
 
                
@@ -115,7 +115,7 @@
             <p>This concept is almost same as string reversing, but instead of reversing the string, we dissect and concatenate multiple strings to form the stager script.</p>
 
             <div class="image-placeholder">
-                <img src="assets/images/string_concat.png" alt="String Concatenation">
+                <img src="/assets/images/string_concat.png" alt="String Concatenation">
             </div>
 
             <p>As expected, the concatenated string get flagged again because AMSI perform most of its analysis at runtime.</p>
@@ -141,7 +141,7 @@
 </div>
 
              <div class="image-placeholder">
-                <img src="assets/images/hex_encoding.png" alt="Hex Encoding">
+                <img src="/assets/images/hex_encoding.png" alt="Hex Encoding">
             </div>
 
         <p>Even though we encode the so called "malicious strings" (AmsiUtils, amsiInitFailed), the engine looked at the context of the code. It saw a pattern of:</p>
@@ -203,7 +203,7 @@
   </ul>
 
              <div class="image-placeholder">
-                <img src="assets/images/injection_part.png" alt="Injection Part">
+                <img src="/assets/images/injection_part.png" alt="Injection Part">
             </div>
 
             <p>The latest scan triggered at 0x419 because, despite our pointer resolution approach, the static signature of the SetValue action still existed in the file.The problem is even though we hex-encoded the string, the method call SetValue is a static keyword in the script.
@@ -240,11 +240,11 @@ Thus we need to invoke SetValue using the same "Dynamic Delegate" pattern we use
             </ul>
 
              <div class="image-placeholder">
-                <img src="assets/images/no_threats_found.png" alt="No Threats Found">
+                <img src="/assets/images/no_threats_found.png" alt="No Threats Found">
             </div>
 
              <div class="image-placeholder">
-                <img src="assets/images/run_check.png" alt="No Threats Found">
+                <img src="/assets/images/run_check.png" alt="No Threats Found">
             </div>
 
 
@@ -304,7 +304,7 @@ Thus we need to invoke SetValue using the same "Dynamic Delegate" pattern we use
         </section>
 
         <div style="margin-top: 60px;">
-            <a href="blog.html" class="btn-block" style="text-decoration: none; display: inline-block; width: auto; padding: 10px 30px;">&larr; Return to Archive</a>
+            <a href="/blog" class="btn-block" style="text-decoration: none; display: inline-block; width: auto; padding: 10px 30px;">&larr; Return to Archive</a>
         </div>
     </article>
 

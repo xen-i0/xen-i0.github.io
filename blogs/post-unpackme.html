@@ -4,19 +4,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>UnpackMe Writeup | xenon </title>
-    <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon.jpg" crossorigin="anonymous">
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon.jpg" crossorigin="anonymous">
+    <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
     <nav>
         <div class="container nav-flex">
             <div class="logo">
-              <a href="index.html" style="text-decoration: none; color: inherit;">XENON</a>
+              <a href="/" style="text-decoration: none; color: inherit;">XENON</a>
           </div>
             <ul class="nav-links">
-                <li><a href="index.html">Home</a></li>
-                <li><a href="blog.html">Blog</a></li>
-                <li><a href="contact.html">Contact</a></li>
+                <li><a href="/">Home</a></li>
+                <li><a href="/blog">Blog</a></li>
+                <li><a href="/contact">Contact</a></li>
             </ul>
         </div>
     </nav>
@@ -42,7 +42,7 @@
             <p>First, we need to restore the packed executable to its original state using the <code>-d</code> (decompress) flag.</p>
             
             <div class="image-placeholder">
-                <img src="assets/images/upx1.png" alt="Decompressing binary with UPX">
+                <img src="/assets/images/upx1.png" alt="Decompressing binary with UPX">
                 <p class="caption">Terminal: Running upx -d on the binary</p>
             </div>
 
@@ -50,12 +50,12 @@
             <p>Now that the binary is unpacked, we can disassemble or decompile it. For this challenge, I used <strong>Radare2</strong> to analyze the assembly code.</p>
 
             <div class="image-placeholder">
-                <img src="assets/images/upx2.png" alt="Radare2 disassembly output">
+                <img src="/assets/images/upx2.png" alt="Radare2 disassembly output">
                 <p class="caption">Analyzing the main function in Radare2</p>
             </div>
 
             <div class="image-placeholder">
-                <img src="assets/images/upx3.png" alt="Radare2 disassembly output">
+                <img src="/assets/images/upx3.png" alt="Radare2 disassembly output">
                 <p class="caption">Analyzing the main function in Radare2</p>
             </div>
             <p>Looking at the disassembled code, we can identify three critical points:</p>
@@ -69,14 +69,14 @@
             <p>We need to convert that hex value (<code>0xb83cb</code>) into a decimal integer to provide the correct input.</p>
 
             <div class="image-placeholder">
-                <img src="assets/images/upx4.png" alt="Hex to Decimal conversion">
+                <img src="/assets/images/upx4.png" alt="Hex to Decimal conversion">
                 <p class="caption">Converting 0xb83cb to Decimal</p>
             </div>
 
             <p>After converting, we get the decimal value. When we run the program and enter this integer as input, it provides the flag.</p>
 
             <div class="image-placeholder">
-                <img src="assets/images/upx5.png" alt="Receiving the flag">
+                <img src="/assets/images/upx5.png" alt="Receiving the flag">
                 <p class="caption">Success: The program prints the flag</p>
             </div>
 
@@ -91,7 +91,7 @@
         </section>
 
         <div style="margin-top: 60px;">
-            <a href="blog.html" class="btn-block" style="text-decoration: none; display: inline-block; width: auto; padding: 10px 30px;">&larr; Return to Archive</a>
+            <a href="/blog" class="btn-block" style="text-decoration: none; display: inline-block; width: auto; padding: 10px 30px;">&larr; Return to Archive</a>
         </div>
     </article>
 

@@ -4,19 +4,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Bypass PHP Disabled Function | xenon </title>
-    <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon.jpg" crossorigin="anonymous">
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon.jpg" crossorigin="anonymous">
+    <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
     <nav>
         <div class="container nav-flex">
 <div class="logo">
-              <a href="index.html" style="text-decoration: none; color: inherit;">XENON</a>
+              <a href="/" style="text-decoration: none; color: inherit;">XENON</a>
           </div>
             <ul class="nav-links">
-                <li><a href="index.html">Home</a></li>
-                <li><a href="blog.html">Blog</a></li>
-                <li><a href="contact.html">Contact</a></li>
+                <li><a href="/">Home</a></li>
+                <li><a href="/blog">Blog</a></li>
+                <li><a href="/contact">Contact</a></li>
             </ul>
         </div>
     </nav>
@@ -38,7 +38,7 @@
             <!-- <p>You can learn more about the technical details at the official site: <a href="https://upx.github.io/" style="color: var(--accent);">upx.github.io</a></p> -->
 
                 <div class="image-placeholder">
-                <img src="assets/images/exp_app.png" alt="Decompressing binary with UPX">
+                <img src="/assets/images/exp_app.png" alt="Decompressing binary with UPX">
                 
             </div>
 
@@ -50,14 +50,14 @@
             <p>Lets upload the php files. which executes the command <code>id</code> on the host machine/server</p>
 
             <div class="image-placeholder">
-                <img src="assets/images/dis.png" alt="ID upload">
+                <img src="/assets/images/dis.png" alt="ID upload">
                 
             </div>
 
             <p>At this point we know system function is disabled, we can check this by executing this php <code> &lt;?php phpinfo(); ?&gt;</code></p>
 
             <div class="image-placeholder">
-                <img src="assets/images/phpinfo.png" alt="Radare2 disassembly output">
+                <img src="/assets/images/phpinfo.png" alt="Radare2 disassembly output">
                 
             </div>
             <h2 class="section-label">Scenario</h2>
@@ -115,12 +115,12 @@
 <p>Upload the final exploit using the web file upload form. and go to <code>/uploads/exploit.php</code></p>
 
             <div class="image-placeholder">
-                <img src="assets/images/exptr.png" alt="Exploit triggered">
+                <img src="/assets/images/exptr.png" alt="Exploit triggered">
             
             </div>
 
             <div class="image-placeholder">
-                <img src="assets/images/exprv.png" alt="Exploit done">
+                <img src="/assets/images/exprv.png" alt="Exploit done">
                 
             </div>
             <h2 class="section-label" style="margin-top: 40px;">Conclusion</h2>
@@ -130,7 +130,7 @@
         </section>
 
         <div style="margin-top: 60px;">
-            <a href="blog.html" class="btn-block" style="text-decoration: none; display: inline-block; width: auto; padding: 10px 30px;">&larr; Return to Archive</a>
+            <a href="/blog" class="btn-block" style="text-decoration: none; display: inline-block; width: auto; padding: 10px 30px;">&larr; Return to Archive</a>
         </div>
     </article>
 
