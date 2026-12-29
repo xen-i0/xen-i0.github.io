@@ -1,102 +1,139 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>UnpackMe Writeup | xenon </title>
-    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon.jpg" crossorigin="anonymous">
-    <link rel="stylesheet" href="/css/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UnpackMe Writeup | xenon</title>
+  <meta name="description" content="Red Teamer, Web application security researcher.">
+  <meta name="theme-color" content="#1e1e2e">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="UnpackMe Writeup | xenon">
+  <meta property="og:description" content="Red Teamer, Web application security researcher.">
+  <meta property="og:image" content="https://xen-i0.github.io/assets/img/mark.jpg">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" type="image/jpeg" href="../assets/img/mark.jpg">
+  <link rel="preload" href="../assets/fonts/Inter-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script src="../assets/js/site.js" defer></script>
 </head>
 <body>
-    <nav>
-        <div class="container nav-flex">
-            <div class="logo">
-              <a href="/" style="text-decoration: none; color: inherit;">XENON</a>
-          </div>
-            <ul class="nav-links">
-                <li><a href="/">Home</a></li>
-                <li><a href="/blog">Blog</a></li>
-                <li><a href="/contact">Contact</a></li>
-            </ul>
-        </div>
-    </nav>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-    <article class="container" style="padding: 60px 0;">
-        <header style="margin-bottom: 40px;">
-            <h1 style="color: var(--accent); font-size: 2.5rem;">UnpackMe - PicoCTF</h1>
-            <p style="color: var(--dim-text);">Reverse Engineering | September 2023</p>
-        </header>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html">
+        <img src="../assets/img/mark.jpg" alt="" width="24" height="24">
+        <span>
+          <span class="brand-name">xenon</span>
+          <span class="brand-sub">Security Researcher</span>
+        </span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <ul class="nav-links">
+          <li><a href="../index.html" data-nav="top">Home</a></li>
+          <li><a href="../index.html#projects" data-nav="projects">Projects</a></li>
+          <li><a href="../blog.html" data-nav="blog" class="active" aria-current="page">Blogs</a></li>
+          <li><a href="../contact.html" data-nav="contact">Contact</a></li>
+        </ul>
+        <button class="search-btn" type="button" data-palette-open aria-label="Open command palette">search <kbd>⌘K</kbd></button>
+        <button class="menu-btn" type="button" data-menu-toggle aria-expanded="false" aria-controls="mobile-drawer" aria-label="Toggle navigation menu">☰</button>
+      </nav>
+    </div>
+  </header>
 
-        <section class="post-content">
-            <p><strong>Challenge:</strong> Can you get the flag? Reverse engineer this binary.<br>
-            <strong>Hint:</strong> What is UPX?</p>
+  <div class="drawer" id="mobile-drawer" hidden>
+    <ul>
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="../index.html#projects">Projects</a></li>
+      <li><a href="../blog.html" class="active">Blogs</a></li>
+      <li><a href="../contact.html">Contact</a></li>
+      <li><button class="btn" type="button" data-palette-open>Search</button></li>
+    </ul>
+  </div>
 
-            <h2 class="section-label" style="margin-top: 40px;">Initial Research</h2>
-            <p>The challenge hint points toward <strong>UPX (Ultimate Packer for eXecutables)</strong>. UPX is a free, open-source tool used to pack (compress) and decompress executable files. Before we can analyze the binary logic, we need to unpack it.</p>
-            
-            <p>If you don't have it installed, you can get it via apt:</p>
-            <pre class="terminal-body" style="background: #000; color: #fff;">$ sudo apt install upx</pre>
-            <p>You can learn more about the technical details at the official site: <a href="https://upx.github.io/" style="color: var(--accent);">upx.github.io</a></p>
+  <main id="main">
+    <article class="wrap article">
+      <header class="article-head">
+        <h1>UnpackMe - PicoCTF</h1>
+        <p class="article-meta">Reverse Engineering | September 2023</p>
+      </header>
 
-            <h2 class="section-label">Step 1: Decompressing the Binary</h2>
-            <p>First, we need to restore the packed executable to its original state using the <code>-d</code> (decompress) flag.</p>
-            
-            <div class="image-placeholder">
-                <img src="/assets/images/upx1.png" alt="Decompressing binary with UPX">
-                <p class="caption">Terminal: Running upx -d on the binary</p>
-            </div>
+      <div class="post-content">
+        <p><strong>Challenge:</strong> Can you get the flag? Reverse engineer this binary.<br>
+        <strong>Hint:</strong> What is UPX?</p>
 
-            <h2 class="section-label">Step 2: Disassembly</h2>
-            <p>Now that the binary is unpacked, we can disassemble or decompile it. For this challenge, I used <strong>Radare2</strong> to analyze the assembly code.</p>
+        <h2>Initial Research</h2>
+        <p>The challenge hint points toward <strong>UPX (Ultimate Packer for eXecutables)</strong>. UPX is a free, open-source tool used to pack (compress) and decompress executable files. Before we can analyze the binary logic, we need to unpack it.</p>
 
-            <div class="image-placeholder">
-                <img src="/assets/images/upx2.png" alt="Radare2 disassembly output">
-                <p class="caption">Analyzing the main function in Radare2</p>
-            </div>
+        <p>If you don't have it installed, you can get it via apt:</p>
+        <pre class="term" data-copy="sudo apt install upx"><code>$ sudo apt install upx</code></pre>
+        <p>You can learn more about the technical details at the official site: <a href="https://upx.github.io/">upx.github.io</a></p>
 
-            <div class="image-placeholder">
-                <img src="/assets/images/upx3.png" alt="Radare2 disassembly output">
-                <p class="caption">Analyzing the main function in Radare2</p>
-            </div>
-            <p>Looking at the disassembled code, we can identify three critical points:</p>
-            <ul>
-                <li><strong>0x00401e9c:</strong> The program prints a prompt asking for my "favorite number."</li>
-                <li><strong>0x00401ec0:</strong> It takes user input using the <code>scanf</code> function.</li>
-                <li><strong>0x00401ec8:</strong> The program compares our input integer against the hex value <code>0xb83cb</code>.</li>
-            </ul>
+        <h2>Step 1: Decompressing the Binary</h2>
+        <p>First, we need to restore the packed executable to its original state using the <code>-d</code> (decompress) flag.</p>
 
-            <h2 class="section-label">Step 3: Finding the Flag</h2>
-            <p>We need to convert that hex value (<code>0xb83cb</code>) into a decimal integer to provide the correct input.</p>
+        <figure class="img-block">
+          <img src="../assets/images/upx1.png" alt="Decompressing binary with UPX" loading="lazy">
+          <figcaption class="caption">Terminal: Running upx -d on the binary</figcaption>
+        </figure>
 
-            <div class="image-placeholder">
-                <img src="/assets/images/upx4.png" alt="Hex to Decimal conversion">
-                <p class="caption">Converting 0xb83cb to Decimal</p>
-            </div>
+        <h2>Step 2: Disassembly</h2>
+        <p>Now that the binary is unpacked, we can disassemble or decompile it. For this challenge, I used <strong>Radare2</strong> to analyze the assembly code.</p>
 
-            <p>After converting, we get the decimal value. When we run the program and enter this integer as input, it provides the flag.</p>
+        <figure class="img-block">
+          <img src="../assets/images/upx2.png" alt="Radare2 disassembly output" loading="lazy">
+          <figcaption class="caption">Analyzing the main function in Radare2</figcaption>
+        </figure>
 
-            <div class="image-placeholder">
-                <img src="/assets/images/upx5.png" alt="Receiving the flag">
-                <p class="caption">Success: The program prints the flag</p>
-            </div>
+        <figure class="img-block">
+          <img src="../assets/images/upx3.png" alt="Radare2 disassembly output" loading="lazy">
+          <figcaption class="caption">Analyzing the main function in Radare2</figcaption>
+        </figure>
+        <p>Looking at the disassembled code, we can identify three critical points:</p>
+        <ul>
+          <li><strong>0x00401e9c:</strong> The program prints a prompt asking for my "favorite number."</li>
+          <li><strong>0x00401ec0:</strong> It takes user input using the <code>scanf</code> function.</li>
+          <li><strong>0x00401ec8:</strong> The program compares our input integer against the hex value <code>0xb83cb</code>.</li>
+        </ul>
 
-            <div class="terminal-container" style="margin-top: 40px;">
-                <div class="terminal-body" style="color: var(--terminal-green); text-align: center;">
-                    <strong>FLAG: picoCTF{up><_m3_f7w_5769b54e}</strong>
-                </div>
-            </div>
+        <h2>Step 3: Finding the Flag</h2>
+        <p>We need to convert that hex value (<code>0xb83cb</code>) into a decimal integer to provide the correct input.</p>
 
-            <h2 class="section-label" style="margin-top: 40px;">Conclusion</h2>
-            <p>This challenge is an excellent introduction to how binary packing works. It demonstrates that while compression makes a file smaller and harder to read initially, a simple <code>upx -d</code> command is often all it takes to start a deep-dive analysis.</p>
-        </section>
+        <figure class="img-block">
+          <img src="../assets/images/upx4.png" alt="Hex to Decimal conversion" loading="lazy">
+          <figcaption class="caption">Converting 0xb83cb to Decimal</figcaption>
+        </figure>
 
-        <div style="margin-top: 60px;">
-            <a href="/blog" class="btn-block" style="text-decoration: none; display: inline-block; width: auto; padding: 10px 30px;">&larr; Return to Archive</a>
-        </div>
+        <p>After converting, we get the decimal value. When we run the program and enter this integer as input, it provides the flag.</p>
+
+        <figure class="img-block">
+          <img src="../assets/images/upx5.png" alt="Receiving the flag" loading="lazy">
+          <figcaption class="caption">Success: The program prints the flag</figcaption>
+        </figure>
+
+        <p class="term"><code><strong>FLAG: picoCTF{up&gt;&lt;_m3_f7w_5769b54e}</strong></code></p>
+
+        <h2>Conclusion</h2>
+        <p>This challenge is an excellent introduction to how binary packing works. It demonstrates that while compression makes a file smaller and harder to read initially, a simple <code>upx -d</code> command is often all it takes to start a deep-dive analysis.</p>
+      </div>
+
+      <p class="article-back"><a class="btn" href="../blog.html">← Return to Archive</a></p>
     </article>
+  </main>
 
-    <footer>
-       <p>&copy; 2026. Security Research Archive.</p>
-    </footer>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>xen-i0 · security research</span>
+      <span>2026</span>
+    </div>
+  </footer>
+
+  <div class="palette-backdrop" id="palette-backdrop" hidden>
+    <div class="palette" id="palette" role="dialog" aria-modal="true" aria-label="Command palette">
+      <input class="palette-input" id="palette-input" type="text" placeholder="Jump to..." autocomplete="off" spellcheck="false" aria-label="Jump to">
+      <div class="palette-results" id="palette-results"></div>
+    </div>
+  </div>
 </body>
 </html>

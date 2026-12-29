@@ -1,108 +1,303 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Home | xenon</title>
-    <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon.jpg" crossorigin="anonymous">
-    <link rel="stylesheet" href="css/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home | xenon</title>
+  <meta name="description" content="Red Teamer, Web application security researcher.">
+  <meta name="theme-color" content="#1e1e2e">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Home | xenon">
+  <meta property="og:description" content="Red Teamer, Web application security researcher.">
+  <meta property="og:image" content="https://xen-i0.github.io/assets/img/mark.jpg">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Home | xenon">
+  <meta name="twitter:description" content="Red Teamer, Web application security researcher.">
+  <meta name="twitter:image" content="https://xen-i0.github.io/assets/img/mark.jpg">
+  <link rel="icon" type="image/jpeg" href="assets/img/mark.jpg">
+  <link rel="preload" href="assets/fonts/Inter-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script src="assets/js/site.js" defer></script>
 </head>
 <body>
-    <nav>
-        <div class="container nav-flex">
-             <div class="logo">
-              <a href="/" style="text-decoration: none; color: inherit;">XENON</a>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/img/mark.jpg" alt="" width="24" height="24">
+        <span>
+          <span class="brand-name">xenon</span>
+          <span class="brand-sub">Security Researcher</span>
+        </span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <ul class="nav-links">
+          <li><a href="index.html" data-nav="top" class="active" aria-current="true">Home</a></li>
+          <li><a href="index.html#projects" data-nav="projects">Projects</a></li>
+          <li><a href="blog.html" data-nav="blog">Blogs</a></li>
+          <li><a href="contact.html" data-nav="contact">Contact</a></li>
+        </ul>
+        <button class="search-btn" type="button" data-palette-open aria-label="Open command palette">search <kbd>⌘K</kbd></button>
+        <button class="menu-btn" type="button" data-menu-toggle aria-expanded="false" aria-controls="mobile-drawer" aria-label="Toggle navigation menu">☰</button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="drawer" id="mobile-drawer" hidden>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="index.html#projects">Projects</a></li>
+      <li><a href="blog.html">Blogs</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><button class="btn" type="button" data-palette-open>Search</button></li>
+    </ul>
+  </div>
+
+  <main id="main">
+    <section class="hero" id="top" data-section="top">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="hero-kicker">Red Teamer · Web Application Security Researcher</p>
+          <h1>xenon</h1>
+          <p class="hero-role">Red Teamer, Web application security researcher</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#projects">View Projects</a>
+            <a class="btn" href="contact.html">Contact</a>
           </div>
-            <ul class="nav-links">
-                <li><a href="/">Home</a></li>
-                <li><a href="/blog">Blog</a></li>
-                <li><a href="/contact">Contact</a></li>
-            </ul>
         </div>
-    </nav>
 
-    <header class="hero">
-        <div class="container">
-            <img src="assets/images/profile.jpg" alt="Profile" class="profile-pic">
-           
-            <p class="tagline">xenon | Application Security Researcher</p>
+        <div class="win hud">
+          <i class="tick t1" aria-hidden="true"></i>
+          <i class="tick t2" aria-hidden="true"></i>
+          <i class="tick t3" aria-hidden="true"></i>
+          <i class="tick t4" aria-hidden="true"></i>
+          <div class="win-bar">
+            <span class="win-title"><span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span>xen@i0: ~</span>
+            <span class="win-ctrl" aria-hidden="true">─ □ ×</span>
+          </div>
+          <div class="term term-live" data-copy="whoami&#10;ls">
+            <span class="term-line"><span class="t-prompt">xen@i0</span><span class="t-colon">:</span><span class="t-path">~</span><span class="t-dollar">$</span> <span class="t-cmd">whoami</span></span>
+            <span class="term-line out">Red Teamer, Web application security researcher</span>
+            <span class="term-line"><span class="t-prompt">xen@i0</span><span class="t-colon">:</span><span class="t-path">~</span><span class="t-dollar">$</span> <span class="t-cmd">ls</span></span>
+            <span class="term-line out">blog  contact</span>
+            <span class="term-line"><span class="t-prompt">xen@i0</span><span class="t-colon">:</span><span class="t-path">~</span><span class="t-dollar">$</span> <span class="t-cursor" aria-hidden="true"></span></span>
+          </div>
         </div>
-    </header>
+      </div>
+    </section>
 
-    <main class="container">
-        <section class="terminal-container">
-            <div class="terminal-header">
-                <div class="btns"><span class="r"></span><span class="y"></span><span class="g"></span></div>
-                <div class="title">xen@localhost: ~</div>
+    <section class="section reveal" id="projects" data-section="projects">
+      <div class="wrap">
+        <div class="section-head center">
+          <h2>Projects and Research</h2>
+        </div>
+
+        <article class="win hud project-card">
+          <i class="tick t1" aria-hidden="true"></i>
+          <i class="tick t2" aria-hidden="true"></i>
+          <i class="tick t3" aria-hidden="true"></i>
+          <i class="tick t4" aria-hidden="true"></i>
+          <div class="win-bar">
+            <span class="win-title"><span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span>Jinxed Agent</span>
+            <span class="win-ctrl" aria-hidden="true">─ □ ×</span>
+          </div>
+          <div class="win-body project-body">
+            <div class="project-main">
+              <div><span class="badge oss">Open Source</span></div>
+              <p>Jinxed is a native Linux agent for AdaptixC2, packaged as a teamserver extender. It implements the Adaptix beacon wire protocol on Linux instead of emulating Windows behavior. Sessions, tasking, file and process browsers, downloads, jobs, tunnels and the remote terminal all work through the stock teamserver and client.</p>
+              <ul class="chips">
+                <li class="chip">Linux</li>
+                <li class="chip">AdaptixC2</li>
+                <li class="chip">teamserver extender</li>
+              </ul>
             </div>
-            <div class="terminal-body">
-                <p><span class="p">$</span> whoami</p>
-                <p>Red Teamer, Web application security researcher</p>
-                <p><span class="p">$</span> ls</p>
-                <p>total 16</p>
-                <p>drwxrwxr-x 4 xen xen 4096 Mar 13 08:43 .</p>
-                <p>drwxrwxr-x 3 xen xen 4096 Mar 13 08:42 ..</p>
-                <p>drwxrwxr-x 2 xen xen 4096 Mar 13 08:43 blog</p>
-                <p>drwxrwxr-x 2 xen xen 4096 Mar 13 08:43 contact</p>
-
-                <p><span class="p">$</span> <span class="cursor">_</span></p>
+            <div class="project-side">
+              <div class="kv"><span class="k">name</span><span class="v">Jinxed Agent</span></div>
+              <div class="kv"><span class="k">platform</span><span class="v">Linux</span></div>
+              <a class="btn" href="https://github.com/xen-i0/jinxed-agent" target="_blank" rel="noopener noreferrer">Repository</a>
             </div>
-        </section>
-          <section class="project-spotlight">
-              <h2 class="section-label"> Project</h2>
-              <div class="spotlight-card">
-                  <div class="spotlight-content">
-                      <div class="spotlight-header">
-                          <span class="status-dot"></span>
-                          <span class="project-name">Jinxed Agent</span>
-                      </div>
-                      <p class="project-desc">
-                         Jinxed is a native Linux agent for AdaptixC2, packaged as a teamserver extender. It implements the Adaptix beacon wire protocol on Linux instead of emulating Windows behavior. Sessions, tasking, file and process browsers, downloads, jobs, tunnels and the remote terminal all work through the stock teamserver and client.
-                      </p>
-                      
-                      <div class="spotlight-actions">
-                          <a href="https://github.com/xen-i0/jinxed-agent" class="btn-block spotlight-btn" target="_blank">
-                              View Project <span>&nearr;</span>
-                          </a>
-        
-                      </div>
-                  </div>
-              </div>
-          </section>
+          </div>
+        </article>
+      </div>
+    </section>
 
-        
-        <h2 class="section-label">Featured Blogs</h2>
+    <section class="section reveal" id="blogs" data-section="blog">
+      <div class="wrap" data-filter-scope>
+        <div class="section-head center">
+          <h2>Blogs</h2>
+          <div class="filter-bar" role="group" aria-label="Filter blogs">
+            <button class="filter-chip" type="button" data-filter="all" aria-pressed="true">All</button>
+            <button class="filter-chip" type="button" data-filter="malware" aria-pressed="false">Malware, Exploitation</button>
+            <button class="filter-chip" type="button" data-filter="web-exploitation" aria-pressed="false">Web Exploitation</button>
+          </div>
+        </div>
 
-        <div class="blog-grid">
-             <a href="/blogs/mastering_reflective_memory_injection" class="blog-card">
-                <img src="assets/images/injection_part.png" alt="Mastering Reflective Memory Injection + Evade AMSI">
-                <div class="card-info">
-                    <h3>Mastering Reflective Memory Injection + Evade AMSI</h3>
-                
-                    <p> <p>This research explains Reflective Memory Injection and how to evade AMSI detection for a module written in C++ and then later staged using powershell.</p></p>
-                    <span class="read-more">Read Full Analysis &rarr;</span>
-                </div>
+        <div class="post-grid cols-2">
+          <article class="win post-card" data-kind="blog" data-cats="malware exploitation">
+            <div class="win-bar">
+              <span class="win-title"><span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span>~/blogs</span>
+              <span class="win-ctrl" aria-hidden="true">─ □ ×</span>
+            </div>
+            <a class="post-thumb" href="blogs/mastering_reflective_memory_injection.html" tabindex="-1" aria-hidden="true">
+              <img src="assets/images/injection_part.png" alt="" loading="lazy">
             </a>
+            <div class="win-body">
+              <div class="post-meta">
+                <button class="badge malware" type="button" data-filter="malware">Malware, Exploitation</button>
+                <span class="post-date">Mar 12, 2026</span>
+              </div>
+              <h3><a href="blogs/mastering_reflective_memory_injection.html">Mastering Reflective Memory Injection + Evade AMSI</a></h3>
+              <p>Explains Reflective Memory Injection and how to evade AMSI detection for a module written in C++ and then later staged using powershell.</p>
+              <a class="post-link" href="blogs/mastering_reflective_memory_injection.html">Read blog</a>
+            </div>
+          </article>
 
-            
-
-        <section id="contact" class="contact-section">
-            <h2 class="section-label">Quick Contact</h2>
-            <form id="home-contact-form" action="https://formspree.io/f/xgooyloz" method="POST">
-                <input type="text" name="name" placeholder="Name" required>
-                <input type="email" name="email" placeholder="Email" required>
-                <textarea name="message" placeholder="Message" rows="5" required></textarea>
-                <button type="submit" class="btn-block">Execute</button>
-                <div id="home-status" style="margin-top: 15px;"></div>
-            </form>
-        </section>
+          <article class="win post-card" data-kind="blog" data-cats="web-exploitation">
+            <div class="win-bar">
+              <span class="win-title"><span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span>~/blogs</span>
+              <span class="win-ctrl" aria-hidden="true">─ □ ×</span>
+            </div>
+            <a class="post-thumb" href="blogs/post-bypass-disabled-function.html" tabindex="-1" aria-hidden="true">
+              <img src="assets/images/exprv.png" alt="" loading="lazy">
+            </a>
+            <div class="win-body">
+              <div class="post-meta">
+                <button class="badge web" type="button" data-filter="web-exploitation">Web Exploitation</button>
+                <span class="post-date">January 2026</span>
+              </div>
+              <h3><a href="blogs/post-bypass-disabled-function.html">Bypass PHP Disabled Function</a></h3>
+              <p>Bypass one of the most common PHP security measures: the disable_functions which is used by most php application/web servers</p>
+              <a class="post-link" href="blogs/post-bypass-disabled-function.html">Read blog</a>
+            </div>
+          </article>
         </div>
-    </main>
+        <p class="empty-state" data-empty hidden>No posts match this filter.</p>
+      </div>
+    </section>
 
-    <footer>
-        <p>&copy; 2026. Security Research Archive.</p>
-    </footer>
+    <section class="section reveal" id="writeups" data-section="blog">
+      <div class="wrap" data-filter-scope>
+        <div class="section-head center">
+          <h2>Writeups</h2>
+          <div class="filter-bar" role="group" aria-label="Filter writeups">
+            <button class="filter-chip" type="button" data-filter="all" aria-pressed="true">All</button>
+            <button class="filter-chip" type="button" data-filter="reverse-engineering" aria-pressed="false">Reverse Engineering</button>
+            <button class="filter-chip" type="button" data-filter="pwnable" aria-pressed="false">Pwnable</button>
+          </div>
+        </div>
 
-    <script src="js/main.js"></script>
+        <div class="post-grid cols-3">
+          <article class="win post-card" data-kind="writeup" data-cats="reverse-engineering">
+            <div class="win-bar">
+              <span class="win-title"><span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span>~/writeups</span>
+              <span class="win-ctrl" aria-hidden="true">─ □ ×</span>
+            </div>
+            <a class="post-thumb" href="blogs/post-unpackme.html" tabindex="-1" aria-hidden="true">
+              <img src="assets/images/upx3.png" alt="" loading="lazy">
+            </a>
+            <div class="win-body">
+              <div class="post-meta">
+                <button class="badge re" type="button" data-filter="reverse-engineering">Reverse Engineering</button>
+                <span class="post-date">September 2023</span>
+              </div>
+              <h3><a href="blogs/post-unpackme.html">UnpackMe - PicoCTF</a></h3>
+              <p>Deconstructing UPX-packed binaries and navigating stripped symbols to recover the flag logic.</p>
+              <a class="post-link" href="blogs/post-unpackme.html">Read writeup</a>
+            </div>
+          </article>
+
+          <article class="win post-card" data-kind="writeup" data-cats="reverse-engineering pwnable">
+            <div class="win-bar">
+              <span class="win-title"><span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span>~/writeups</span>
+              <span class="win-ctrl" aria-hidden="true">─ □ ×</span>
+            </div>
+            <a class="post-thumb" href="blogs/post-flag.html" tabindex="-1" aria-hidden="true">
+              <img src="assets/images/flag1.png" alt="" loading="lazy">
+            </a>
+            <div class="win-body">
+              <div class="post-meta">
+                <button class="badge pwn" type="button" data-filter="pwnable">Pwnable / Reverse Engineering</button>
+                <span class="post-date">September 15, 2023</span>
+              </div>
+              <h3><a href="blogs/post-flag.html">Flag [Pwn] - Pwnable.kr</a></h3>
+              <p>Detailed analysis of statically linked binaries and identifying hidden internal functions.</p>
+              <a class="post-link" href="blogs/post-flag.html">Read writeup</a>
+            </div>
+          </article>
+
+          <article class="win post-card" data-kind="writeup" data-cats="reverse-engineering">
+            <div class="win-bar">
+              <span class="win-title"><span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span>~/writeups</span>
+              <span class="win-ctrl" aria-hidden="true">─ □ ×</span>
+            </div>
+            <a class="post-thumb" href="blogs/post-disassemble.html" tabindex="-1" aria-hidden="true">
+              <img src="assets/images/diss9.png" alt="" loading="lazy">
+            </a>
+            <div class="win-body">
+              <div class="post-meta">
+                <button class="badge re" type="button" data-filter="reverse-engineering">Reverse Engineering</button>
+                <span class="post-date">September 10, 2023</span>
+              </div>
+              <h3><a href="blogs/post-disassemble.html">Analyzing Stripped Binaries</a></h3>
+              <p>Strategies for disassembling and debugging binaries when metadata and function names are removed.</p>
+              <a class="post-link" href="blogs/post-disassemble.html">Read writeup</a>
+            </div>
+          </article>
+        </div>
+        <p class="empty-state" data-empty hidden>No posts match this filter.</p>
+      </div>
+    </section>
+
+    <section class="section reveal" id="contact-sec">
+      <div class="wrap">
+        <div class="section-head center">
+          <h2>Quick Contact</h2>
+        </div>
+
+        <div class="win contact-win contact-wrap">
+          <div class="win-bar">
+            <span class="win-title"><span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span>xen@i0: ~/contact</span>
+            <span class="win-ctrl" aria-hidden="true">─ □ ×</span>
+          </div>
+          <div class="win-body">
+            <form class="form" action="https://formspree.io/f/xgooyloz" method="POST" data-ajax-form>
+              <div class="field">
+                <label for="home-name">Name</label>
+                <input type="text" id="home-name" name="name" placeholder="Name" required>
+              </div>
+              <div class="field">
+                <label for="home-email">Email</label>
+                <input type="email" id="home-email" name="email" placeholder="Email" required>
+              </div>
+              <div class="field">
+                <label for="home-message">Message</label>
+                <textarea id="home-message" name="message" rows="5" placeholder="Message" required></textarea>
+              </div>
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Execute</button>
+                <p class="form-status" role="status" aria-live="polite"></p>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>xen-i0 · security research</span>
+      <span>2026</span>
+    </div>
+  </footer>
+
+  <div class="palette-backdrop" id="palette-backdrop" hidden>
+    <div class="palette" id="palette" role="dialog" aria-modal="true" aria-label="Command palette">
+      <input class="palette-input" id="palette-input" type="text" placeholder="Jump to..." autocomplete="off" spellcheck="false" aria-label="Jump to">
+      <div class="palette-results" id="palette-results"></div>
+    </div>
+  </div>
 </body>
 </html>

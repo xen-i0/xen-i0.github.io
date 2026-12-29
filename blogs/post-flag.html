@@ -1,87 +1,123 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Flag - Pwnable.kr Writeup | xenon</title>
-    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon.jpg" crossorigin="anonymous">
-    <link rel="stylesheet" href="/css/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flag - Pwnable.kr Writeup | xenon</title>
+  <meta name="description" content="Red Teamer, Web application security researcher.">
+  <meta name="theme-color" content="#1e1e2e">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Flag - Pwnable.kr Writeup | xenon">
+  <meta property="og:description" content="Red Teamer, Web application security researcher.">
+  <meta property="og:image" content="https://xen-i0.github.io/assets/img/mark.jpg">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" type="image/jpeg" href="../assets/img/mark.jpg">
+  <link rel="preload" href="../assets/fonts/Inter-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script src="../assets/js/site.js" defer></script>
 </head>
 <body>
-    <nav>
-        <div class="container nav-flex">
-             <div class="logo">
-              <a href="/" style="text-decoration: none; color: inherit;">XENON</a>
-          </div>
-            <ul class="nav-links">
-                <li><a href="/">Home</a></li>
-                <li><a href="/blog">Blog</a></li>
-                <li><a href="/contact">Contact</a></li>
-            </ul>
-        </div>
-    </nav>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-    <article class="container" style="padding: 60px 0;">
-        <header style="margin-bottom: 40px;">
-            <h1 style="color: var(--accent); font-size: 2.5rem;">Flag [Pwn] - Pwnable.kr</h1>
-            <p style="color: var(--dim-text);">Pwnable / Reverse Engineering | September 15, 2023</p>
-        </header>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html">
+        <img src="../assets/img/mark.jpg" alt="" width="24" height="24">
+        <span>
+          <span class="brand-name">xenon</span>
+          <span class="brand-sub">Security Researcher</span>
+        </span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <ul class="nav-links">
+          <li><a href="../index.html" data-nav="top">Home</a></li>
+          <li><a href="../index.html#projects" data-nav="projects">Projects</a></li>
+          <li><a href="../blog.html" data-nav="blog" class="active" aria-current="page">Blogs</a></li>
+          <li><a href="../contact.html" data-nav="contact">Contact</a></li>
+        </ul>
+        <button class="search-btn" type="button" data-palette-open aria-label="Open command palette">search <kbd>⌘K</kbd></button>
+        <button class="menu-btn" type="button" data-menu-toggle aria-expanded="false" aria-controls="mobile-drawer" aria-label="Toggle navigation menu">☰</button>
+      </nav>
+    </div>
+  </header>
 
-        <section class="post-content">
-            <p><strong>Description:</strong> "Papa brought me a packed present! let's open it." <br>
-            This challenge from Pwnable.kr is a straightforward reversing task where the primary goal is to handle a packed binary.</p>
+  <div class="drawer" id="mobile-drawer" hidden>
+    <ul>
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="../index.html#projects">Projects</a></li>
+      <li><a href="../blog.html" class="active">Blogs</a></li>
+      <li><a href="../contact.html">Contact</a></li>
+      <li><button class="btn" type="button" data-palette-open>Search</button></li>
+    </ul>
+  </div>
 
-            <div class="image-placeholder">
-                <img src="/assets/images/flag1.png" alt="Checking binary for UPX signature">
-                <p class="caption">Terminal: Identifying the UPX packer signature</p>
-            </div>
+  <main id="main">
+    <article class="wrap article">
+      <header class="article-head">
+        <h1>Flag [Pwn] - Pwnable.kr</h1>
+        <p class="article-meta">Pwnable / Reverse Engineering | September 15, 2023</p>
+      </header>
 
-            <h2 class="section-label">Step 1: Identifying the Packer</h2>
-            <p>Following the hint in the description about a "packed present," I checked the binary for common packing signatures. Running <code>strings</code> or checking headers confirms that the binary is packed with <strong>UPX</strong>.</p>
+      <div class="post-content">
+        <p><strong>Description:</strong> "Papa brought me a packed present! let's open it." <br>
+        This challenge from Pwnable.kr is a straightforward reversing task where the primary goal is to handle a packed binary.</p>
 
-            <div class="image-placeholder">
-                <img src="/assets/images/flag2.png" alt="Checking binary for UPX signature">
-                <p class="caption">Terminal: Identifying the UPX packer signature</p>
-            </div>
+        <figure class="img-block">
+          <img src="../assets/images/flag1.png" alt="Checking binary for UPX signature" loading="lazy">
+          <figcaption class="caption">Terminal: Identifying the UPX packer signature</figcaption>
+        </figure>
 
-            <h2 class="section-label">Step 2: Unpacking the Present</h2>
-            <p>Since the binary is packed, we cannot perform standard static analysis or disassembly yet. We must use the UPX utility to unpack it first.</p>
-            
-            <pre class="terminal-body">$ upx -d flag</pre>
+        <h2>Step 1: Identifying the Packer</h2>
+        <p>Following the hint in the description about a "packed present," I checked the binary for common packing signatures. Running <code>strings</code> or checking headers confirms that the binary is packed with <strong>UPX</strong>.</p>
 
-            <div class="image-placeholder">
-                <img src="/assets/images/flag3.png" alt="Unpacking the pwnable binary">
-                <p class="caption">Decompressing the executable to its original state</p>
-            </div>
+        <figure class="img-block">
+          <img src="../assets/images/flag2.png" alt="Checking binary for UPX signature" loading="lazy">
+          <figcaption class="caption">Terminal: Identifying the UPX packer signature</figcaption>
+        </figure>
 
-            <h2 class="section-label">Step 3: Disassembly and Flag Extraction</h2>
-            <p>Once the binary is unpacked, it becomes readable. I prefer using <strong>Radare2</strong> for disassembly. After loading the binary and analyzing it, we can look for where the flag is being handled in the data segment or being copied into memory.</p>
+        <h2>Step 2: Unpacking the Present</h2>
+        <p>Since the binary is packed, we cannot perform standard static analysis or disassembly yet. We must use the UPX utility to unpack it first.</p>
 
-            
-            <div class="image-placeholder">
-                <img src="/assets/images/flag4.png" alt="Unpacking the pwnable binary">
-                <p class="caption">disassemble</p>
-            </div>
+        <pre class="term" data-copy="upx -d flag"><code>$ upx -d flag</code></pre>
 
-            <p>By inspecting the code near the <code>main</code> or <code>flag</code> related functions, we can see the flag string clearly defined.</p>
+        <figure class="img-block">
+          <img src="../assets/images/flag3.png" alt="Unpacking the pwnable binary" loading="lazy">
+          <figcaption class="caption">Decompressing the executable to its original state</figcaption>
+        </figure>
 
-            <div class="terminal-container" style="margin-top: 40px;">
-                <div class="terminal-body" style="color: var(--terminal-green); text-align: center;">
-                    <strong>FLAG: UPX...? sounds like a delivery service :)</strong>
-                </div>
-            </div>
+        <h2>Step 3: Disassembly and Flag Extraction</h2>
+        <p>Once the binary is unpacked, it becomes readable. I prefer using <strong>Radare2</strong> for disassembly. After loading the binary and analyzing it, we can look for where the flag is being handled in the data segment or being copied into memory.</p>
 
-            <h2 class="section-label" style="margin-top: 40px;">Conclusion</h2>
-            <p>This challenge is a great reminder that the first step in any reversing task should be identifying if the binary is packed or obfuscated.</p>
-        </section>
+        <figure class="img-block">
+          <img src="../assets/images/flag4.png" alt="Unpacking the pwnable binary" loading="lazy">
+          <figcaption class="caption">disassemble</figcaption>
+        </figure>
 
-        <div style="margin-top: 60px;">
-            <a href="/blog" class="btn-block" style="text-decoration: none; display: inline-block; width: auto; padding: 10px 30px;">&larr; Return to Archive</a>
-        </div>
+        <p>By inspecting the code near the <code>main</code> or <code>flag</code> related functions, we can see the flag string clearly defined.</p>
+
+        <p class="term"><code><strong>FLAG: UPX...? sounds like a delivery service :)</strong></code></p>
+
+        <h2>Conclusion</h2>
+        <p>This challenge is a great reminder that the first step in any reversing task should be identifying if the binary is packed or obfuscated.</p>
+      </div>
+
+      <p class="article-back"><a class="btn" href="../blog.html">← Return to Archive</a></p>
     </article>
+  </main>
 
-    <footer>
-        <p>&copy; 2026. Security Research Archive.</p>
-    </footer>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>xen-i0 · security research</span>
+      <span>2026</span>
+    </div>
+  </footer>
+
+  <div class="palette-backdrop" id="palette-backdrop" hidden>
+    <div class="palette" id="palette" role="dialog" aria-modal="true" aria-label="Command palette">
+      <input class="palette-input" id="palette-input" type="text" placeholder="Jump to..." autocomplete="off" spellcheck="false" aria-label="Jump to">
+      <div class="palette-results" id="palette-results"></div>
+    </div>
+  </div>
 </body>
 </html>
