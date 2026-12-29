@@ -604,13 +604,13 @@ a.badge:hover {
   background: color-mix(in srgb, currentColor 10%, transparent);
 }
 .badge.tool { color: var(--peach); }
-.badge.research { color: var(--blue); }
-.badge.writeup { color: var(--mauve); }
+.badge.research { color: var(--peach); }
+.badge.writeup { color: var(--peach); }
 .badge.cve { color: var(--yellow); }
-.badge.talk { color: var(--mauve); }
+.badge.talk { color: var(--peach); }
 .badge.oss { color: var(--green); }
-.badge.malware { color: var(--mauve); }
-.badge.web { color: var(--red); }
+.badge.malware { color: var(--peach); }
+.badge.web { color: var(--yellow); }
 .badge.re { color: var(--peach); }
 .badge.pwn { color: var(--yellow); }
 
