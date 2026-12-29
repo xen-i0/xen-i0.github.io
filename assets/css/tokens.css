@@ -1,20 +1,31 @@
 :root {
-  --base: #000019;
-  --mantle: #040420;
-  --crust: #000010;
-  --surface0: #15153d;
-  --surface1: #262657;
-  --surface2: #3a3a72;
-  --overlay0: #5b5b85;
-  --overlay1: #8080a8;
-  --subtext0: #a9a9c9;
-  --subtext1: #bdbde0;
-  --text: #e2e2f5;
-  --red: #f05d5e;
-  --maroon: #d94a4f;
-  --peach: #ffb27d;
-  --yellow: #f6d98a;
-  --green: #8fd18c;
-  --blue: #6ea8fe;
-  --mauve: #b79cff;
+  --base: #1e1e2e;
+  --mantle: #181825;
+  --crust: #11111b;
+
+  --surface0: #313244;
+  --surface1: #45475a;
+  --surface2: #585b70;
+
+  --overlay0: #6c7086;
+  --overlay1: #7f849c;
+
+  --subtext0: #a6adc8;
+  --subtext1: #bac2de;
+  --text: #cdd6f4;
+
+  /* Red */
+  --red: #e63946;
+  --maroon: #a4162a;
+  --peach: #fab387;
+
+  /* Other accents */
+  --yellow: #f9e2af;
+  --green: #a6e3a1;
+
+  /* Midnight blue */
+  --blue: #000019;
+
+  /* Deep red-purple replacement */
+  --mauve: #8b0000;
 }
