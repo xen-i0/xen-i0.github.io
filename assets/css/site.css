@@ -183,7 +183,7 @@ select {
   display: inline-block;
   padding: 6px 0;
   color: var(--subtext0);
-  font: 400 12px/1.2 var(--font-mono);
+  font: 700 12px/1.2 var(--font-mono);
   letter-spacing: 0.06em;
   text-transform: uppercase;
   border-bottom: 1px solid transparent;
@@ -307,7 +307,7 @@ select {
 .hero-kicker {
   margin: 0 0 14px;
   color: var(--subtext0);
-  font: 400 12px/1.5 var(--font-mono);
+  font: 700 12px/1.5 var(--font-mono);
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
